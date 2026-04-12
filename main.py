@@ -1,6 +1,6 @@
-# 퀴즈게임의 메뉴 기능 구현
+from data import get_default_quizzes    # data.py 모듈에서 get_default_quizzes 함수 불러오기
 
-def show_menu():
+def show_menu():    # 퀴즈게임의 메뉴 기능 구현
     print("=" * 40)
     print("🎯 나만의 퀴즈 게임 🎯")
     print("=" * 40)
@@ -11,12 +11,7 @@ def show_menu():
     print("5. 종료")
     print("=" * 40)
 
-# def 함수의 구조 : def 함수이름(매개변수1, 매개변수2):
-#            뜻  : def = define(정의하다) = 새로운 함수를 만들겠다는 신호
-#           설명 : def show_menu():는 앞으로 show_menu()라고 부르면, 아래에 들여쓰기 된 코드들을 한꺼번에 실행해줘" 라는 뜻
-
-# 구조 : print("출력할 텍스트")
-#  뜻  : "" 안에 있는 텍스트가 화면에 출력된다
+# def show_menu():는 앞으로 show_menu()라고 부르면, 아래에 들여쓰기 된 코드들을 한꺼번에 실행해줘" 라는 뜻
 
 def get_menu_input():
     while True:
@@ -40,24 +35,61 @@ def get_menu_input():
             print("\n프로그램을 안전하게 종료합니다.")
             exit()
 
-# whilte True: 는 "조건이 언제나 참(True)이니, 안쪽에 있는 코드를 영원히 반복해!"라는 뜻
-# input("") 은 () 사용자가 안에 입력한 내용을 텍스트로 받아오는 기능. 숫자를 입력해도 텍스트로 받아온다. 
-#   ex) name = input("이름을 입력하세요:") 에서 홍길동 이라 입력하면 name이라는 변수에 홍길동이 저장된다.
-# int() 은 integer(정수)의 약자. ()안의 내용을 숫자로 바꿔준다.
-# int(input("")) 은 사용자에게 입력받은 텍스트를 숫자로 바꾼다.
-# try-except 구문 : 
-#   try: 예외가 발생할 가능성이 있는 코드를 작성
-#   except : 예외가 발생했을 때 실행할 코드를 작성
-#   else : 예외가 발생하지 않았을 때 실행할 코드를 작성
-#   finally: 예외 발생 여부와 상관없이 항상 마지막에 실행
+# while True: 는 "조건이 언제나 참(True)이니, 안쪽에 있는 코드를 영원히 반복해!"라는 뜻
 # .strip() 은 앞뒤에 있는 공백을 제거
-# '=' 는 오른쪽에 있는걸 왼쪽에 저장해라 라는 뜻. 즉 A = B 이면 B를 A에 넣어라
-# '==' 는 둘이 똑같니? 라고 컴퓨터에게 질문하는 것. 즉 A == B 이면 A 랑 B 가 같은지 확인해봐
 #  continue 는 while구문의 처음으로 올라가라는 뜻
 # ValueError 는 부적절한 값을 가진 인자를 받았을 때 발생하는 에러이다.
 # KeyboardInterrupt 는 사용자가 터미널에서 Ctrl+C를 눌러 실행 중인 스크립트를 강제로 중단시킬 때 발생하는 내장 예외(Exception)입니다. 
 # EOFError (End OF File Error)는 input()이 데이터를 기다리는데 사용자가 강제로 입력 종료 신호(Ctrl+D/Ctrl+Z)를 보냈을 때 발생.
-# \n (newline) 은 줄을 바꾸라는 명령어 (엔터 치는 것과 같은 효과)
+
+
+def play_quiz():    # 1. 퀴즈풀기 함수
+    quizzes = get_default_quizzes()     # get_default_quizzes 에서의 5개의 객체가 들어있는 리스트를 quizzes 에 저장.
+
+    if not quizzes:     # quizzes의 리스트가 비어있다면?
+        print("⚠️ 퀴즈가 없습니다.")
+        return      # 함수 종료
+
+    score = 0   # 퀴즈문제를 맞춘 개수를 저장할 score를 0으로 설정
+    total = len(quizzes)
+
+    print(f"\n📝 퀴즈를 시작합니다! (총 {total}문제)")
+
+    for i, quiz in enumerate(quizzes, start=1):     # quizzes 리스트 내부에 있는 5개의 객체들을 모두 사용할 때까지 반복. i 에 인덱스 저장, quiz 에 객체저장.
+        print(f"\n[문제 {i}]")
+        quiz.show_question()    # quiz 에 저장된 객체가 show_quistion() 메서드를 호출해서 question(문제)와 choices(보기)를 출력
+
+        while True:     # 무한루프
+            try:
+                user_input = input("정답 입력 (1-4): ").strip()
+
+                if user_input == "":
+                    print("⚠️ 값을 입력하세요.")
+                    continue
+
+                user_input = int(user_input)
+
+                if user_input < 1 or user_input > 4:
+                    print("⚠️ 1~4 사이 숫자를 입력하세요.")
+                    continue
+
+                break   # 무한루프에서 빠져나온다
+
+            except ValueError:
+                print("⚠️ 숫자만 입력하세요.")
+            except (KeyboardInterrupt, EOFError):
+                print("\n프로그램을 종료합니다.")
+                return
+
+        if quiz.check_answer(user_input):   # quiz 에 저장된 객체가 check_anser() 메서드를 호출해서 정답이 True인지 False인지 확인.
+            print("✅ 정답입니다!")
+            score += 1      # score = score + 1
+        else:
+            print(f"❌ 오답입니다! (정답: {quiz.answer})")  # quiz 객체가 가진 **answer 속성(데이터)**을 출력
+
+    print("\n" + "=" * 40)
+    print(f"🏆 결과: {total}문제 중 {score}문제 정답!")
+    print("=" * 40)
 
 
 def main():
@@ -66,7 +98,7 @@ def main():
         choice = get_menu_input()   # 사용자에게 번호 물어봄
 
         if choice == 1:
-            print("👉 퀴즈 풀기 (아직 미구현)")
+            play_quiz()     # print("👉 퀴즈 풀기 (아직 미구현)")
         elif choice == 2:
             print("👉 퀴즈 추가 (아직 미구현)")
         elif choice == 3:
@@ -90,3 +122,4 @@ if __name__ == "__main__":
 #       A.py 라는 파일을 직접 실행하면 A.py 의 __name__ 은 __main__ 이 된다.
 #       B.py 라는 파일이 A.py 을 import 하면 A.py 의 __name__ 은 A 가 된다.
 #       즉 __name__ 이 __main__ 이랑 같아? 그럼 main()이 작동되게 해.
+
