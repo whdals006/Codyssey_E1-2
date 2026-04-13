@@ -1,6 +1,6 @@
 from quiz import Quiz   # quiz.py 모듈에서 Quiz 클래스를 불러옴.
 
-def get_default_quizzes():      # 퀴즈 객체들을 생성해서 리스트로 반환하는 함수
+def get_default_quizzes():      # 퀴즈 객체(객체이름:Quiz)들을 생성해서 리스트로 반환하는 함수
     return [
         Quiz(
             "Python의 창시자는?",   # Quiz 클래스 생성자의 question에 저장

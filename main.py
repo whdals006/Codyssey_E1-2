@@ -1,4 +1,7 @@
 from data import get_default_quizzes    # data.py 모듈에서 get_default_quizzes 함수 불러오기
+from storage import load_data, save_data
+from quiz import Quiz
+
 
 def show_menu():    # 퀴즈게임의 메뉴 기능 구현
     print("=" * 40)
@@ -43,9 +46,8 @@ def get_menu_input():
 # EOFError (End OF File Error)는 input()이 데이터를 기다리는데 사용자가 강제로 입력 종료 신호(Ctrl+D/Ctrl+Z)를 보냈을 때 발생.
 
 
-def play_quiz():    # 1. 퀴즈풀기 함수
-    quizzes = get_default_quizzes()     # get_default_quizzes 에서의 5개의 객체가 들어있는 리스트를 quizzes 에 저장.
-
+def play_quiz(quizzes):    # 1. 퀴즈풀기 함수
+   
     if not quizzes:     # quizzes의 리스트가 비어있다면?
         print("⚠️ 퀴즈가 없습니다.")
         return      # 함수 종료
@@ -92,20 +94,51 @@ def play_quiz():    # 1. 퀴즈풀기 함수
     print("=" * 40)
 
 
+def add_quiz(quizzes, best_score):      # 2. 퀴즈 추가 함수
+    print("\n📌 새로운 퀴즈를 추가합니다.")
+
+    question = input("문제를 입력하세요: ").strip()
+
+    choices = []
+    for i in range(4):
+        choice = input(f"선택지 {i+1}: ").strip()
+        choices.append(choice)
+
+    while True:
+        try:
+            answer = int(input("정답 번호 (1-4): ").strip())
+            if 1 <= answer <= 4:
+                break
+            else:
+                print("⚠️ 1~4 입력")
+        except ValueError:
+            print("⚠️ 숫자 입력")
+
+    new_quiz = Quiz(question, choices, answer)      # new_quiz 라는 새로운 객체를 만든다.
+    quizzes.append(new_quiz)
+
+    save_data(quizzes, best_score)      #save_data 함수를 호출해서, 추가된 quizzes 와 best_score 를 저장한다.
+
+    print("✅ 퀴즈가 추가되었습니다!")
+
+
 def main():
+    quizzes, best_score = load_data()
+
     while True:
         show_menu() # 메뉴판을 보여줌
         choice = get_menu_input()   # 사용자에게 번호 물어봄
 
         if choice == 1:
-            play_quiz()     # print("👉 퀴즈 풀기 (아직 미구현)")
+            play_quiz(quizzes)     # print("👉 퀴즈 풀기 (아직 미구현)")
         elif choice == 2:
-            print("👉 퀴즈 추가 (아직 미구현)")
+            add_quiz(quizzes, best_score)   # print("👉 퀴즈 추가 (아직 미구현)")
         elif choice == 3:
             print("👉 퀴즈 목록 (아직 미구현)")
         elif choice == 4:
             print("👉 점수 확인 (아직 미구현)")
         elif choice == 5:
+            save_data(quizzes, best_score)
             print("👋 게임 종료")
             break
 
