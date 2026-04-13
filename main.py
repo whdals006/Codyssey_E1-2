@@ -46,7 +46,7 @@ def get_menu_input():
 # EOFError (End OF File Error)는 input()이 데이터를 기다리는데 사용자가 강제로 입력 종료 신호(Ctrl+D/Ctrl+Z)를 보냈을 때 발생.
 
 
-def play_quiz(quizzes):    # 1. 퀴즈풀기 함수
+def play_quiz(quizzes, best_score):    # 1. 퀴즈풀기 함수
    
     if not quizzes:     # quizzes의 리스트가 비어있다면?
         print("⚠️ 퀴즈가 없습니다.")
@@ -91,7 +91,16 @@ def play_quiz(quizzes):    # 1. 퀴즈풀기 함수
 
     print("\n" + "=" * 40)
     print(f"🏆 결과: {total}문제 중 {score}문제 정답!")
+
+    if score > best_score:
+        print("🎉 새로운 최고 점수입니다!")
+        best_score = score
+    else:
+        print(f"현재 최고 점수: {best_score}")
+
     print("=" * 40)
+
+    return best_score       # 함수 안에서 바뀐 값을 함수 밖에서 쓰기 위해 return 씀.
 
 
 def add_quiz(quizzes, best_score):      # 2. 퀴즈 추가 함수
@@ -122,6 +131,27 @@ def add_quiz(quizzes, best_score):      # 2. 퀴즈 추가 함수
     print("✅ 퀴즈가 추가되었습니다!")
 
 
+def show_quiz_list(quizzes):        # 퀴즈 목록을 확인하는 기능을 가진 함수
+    if not quizzes:     # quizzes가 비어있으면 False이므로, quizzes가 비어있으면 아래 코드를 실행.
+        print("⚠️ 등록된 퀴즈가 없습니다.")
+        return
+
+    print(f"\n📋 등록된 퀴즈 목록 (총 {len(quizzes)}개)")
+    print("-" * 40)
+
+    for i, quiz in enumerate(quizzes, start=1):     # quizzes 에 있는 퀴즈 객체가 quiz 에 담긴다
+        print(f"[{i}] {quiz.question}")     # quiz 객체의 question 속성을 호출
+
+    print("-" * 40)
+
+
+def show_score(best_score):     # 최고 점수 확인하는 기능을 가진 함수
+    if best_score == 0:
+        print("⚠️ 아직 플레이 기록이 없습니다.")
+    else:
+        print(f"\n🏆 최고 점수: {best_score}")
+
+
 def main():
     quizzes, best_score = load_data()
 
@@ -130,13 +160,13 @@ def main():
         choice = get_menu_input()   # 사용자에게 번호 물어봄
 
         if choice == 1:
-            play_quiz(quizzes)     # print("👉 퀴즈 풀기 (아직 미구현)")
+            best_score = play_quiz(quizzes, best_score)     # print("👉 퀴즈 풀기 (아직 미구현)")
         elif choice == 2:
             add_quiz(quizzes, best_score)   # print("👉 퀴즈 추가 (아직 미구현)")
         elif choice == 3:
-            print("👉 퀴즈 목록 (아직 미구현)")
+            show_quiz_list(quizzes)     # print("👉 퀴즈 목록 (아직 미구현)")
         elif choice == 4:
-            print("👉 점수 확인 (아직 미구현)")
+            show_score(best_score)      # print("👉 점수 확인 (아직 미구현)")
         elif choice == 5:
             save_data(quizzes, best_score)
             print("👋 게임 종료")

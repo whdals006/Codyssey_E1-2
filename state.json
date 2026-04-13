@@ -1,0 +1,65 @@
+{
+    "quizzes": [
+        {
+            "question": "Python의 창시자는?",
+            "choices": [
+                "Guido van Rossum",
+                "Elon Musk",
+                "Bill Gates",
+                "Mark Zuckerberg"
+            ],
+            "answer": 1
+        },
+        {
+            "question": "파이썬에서 리스트를 만드는 기호는?",
+            "choices": [
+                "()",
+                "{}",
+                "[]",
+                "<>"
+            ],
+            "answer": 3
+        },
+        {
+            "question": "다음 중 반복문은?",
+            "choices": [
+                "if",
+                "for",
+                "def",
+                "class"
+            ],
+            "answer": 2
+        },
+        {
+            "question": "파이썬 파일 확장자는?",
+            "choices": [
+                ".java",
+                ".py",
+                ".js",
+                ".cpp"
+            ],
+            "answer": 2
+        },
+        {
+            "question": "print() 함수의 역할은?",
+            "choices": [
+                "입력 받기",
+                "출력하기",
+                "계산하기",
+                "파일 저장"
+            ],
+            "answer": 2
+        },
+        {
+            "question": "클래스로 만든 인스턴스(객체) car의 color 속성에 접근할 때 가장 흔히 사용되는 방식은?",
+            "choices": [
+                "car['color']",
+                "car->color",
+                "car.color",
+                "car.get('color')"
+            ],
+            "answer": 3
+        }
+    ],
+    "best_score": 6
+}
