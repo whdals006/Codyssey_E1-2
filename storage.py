@@ -15,8 +15,7 @@ def load_data():    # 데이터를 불러오는 기능을 하는 함수. 딕셔�
             data = json.load(f)     # f 통로를 통해 FILE_PATH 를 읽어서, 파일 안에 있는 json 글자들을 파이썬 데이터로 바꾸고 data 변수에 집어넣어라.
 
         quizzes = [
-            Quiz(q["question"], q["choices"], q["answer"])      # [무엇을?] : 밑에서 뽑은 value로 Quiz 객체를 만들꺼야. (결과물)
-            for q in data.get("quizzes", [])    # [어떻게?] : data변수에서 quizzes의 value를 꺼내서 하나씩 q에 담는다. quizzes의 value가 없으면 빈 리스트를 담는다.
+            Quiz(q["question"], q["choices"], q["answer"]) for q in data.get("quizzes", [])     # json파일에서 가져온 데이터를 객체로 조립 (리스트 컨프리헨션 사용)
         ]
 
         best_score = data.get("best_score", 0)
