@@ -1,8 +1,8 @@
 class Quiz: # Quiz 라는 클래스를 생성
     def __init__(self, question, choices, answer):  # 생성자 메서드 생성. 객체가 만들어질 때 필요한 초기데이터(질문,보기,정답)를 입력받아 저장
-        self.question = question
-        self.choices = choices
-        self.answer = answer
+        self.question = question    # 문제 속성
+        self.choices = choices      # 보기 속성
+        self.answer = answer        # 정답 속성
 
     def show_question(self):    # 문제 + 선택지 출력 메서드.
         print("\n" + "-" * 40)

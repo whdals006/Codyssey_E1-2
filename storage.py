@@ -5,7 +5,6 @@ from data import get_default_quizzes    # 저장된 파일이 없는 최초 실�
 
 FILE_PATH = "state.json"    # 추후에 state.json 파일 이름을 수정할 경우를 대비해서 변수에 저장.
 
-
 def load_data():    # 데이터를 불러오는 기능을 하는 함수. 딕셔너리를 다시 객체로 만드는 기능.
     if not os.path.exists(FILE_PATH):   # FILE_PATH 가 없어? 그럼 밑에 문장 실행해. FILE_PATH 가 있으면 밑에 try: 로 넘어가고.
         print("📂 저장된 파일이 없어 기본 퀴즈를 사용합니다.")
@@ -23,7 +22,7 @@ def load_data():    # 데이터를 불러오는 기능을 하는 함수. 딕셔�
         best_score = data.get("best_score", 0)
 
         print("📂 저장된 데이터를 불러왔습니다.")
-        return quizzes, best_score
+        return quizzes, best_score      # (quizzes, best_score) 의 튜플 형태로 반환된다.
 
     except Exception:
         print("⚠️ 파일이 손상되었습니다. 기본 데이터로 복구합니다.")
